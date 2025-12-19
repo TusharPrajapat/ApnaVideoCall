@@ -1,4 +1,4 @@
-import { Schema } from "mongoose";
+import { Schema, mongoose } from "mongoose";
 
 const userSchema = new Schema({
   name: {
@@ -12,7 +12,7 @@ const userSchema = new Schema({
     unique: true,
   },
 
-  pasword: {
+  password: {
     type: String,
     required: true,
   },
