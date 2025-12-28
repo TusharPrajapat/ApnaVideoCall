@@ -1,20 +1,16 @@
 import * as React from "react";
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../contexts/AuthContext";
 import Avatar from "@mui/material/Avatar";
 import Button from "@mui/material/Button";
-import CssBaseline from "@mui/material/CssBaseline";
 import TextField from "@mui/material/TextField";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Checkbox from "@mui/material/Checkbox";
-import Link from "@mui/material/Link";
 import Paper from "@mui/material/Paper";
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
-import Typography from "@mui/material/Typography";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
-// import { AuthContext } from "../contexts/AuthContext";
-// import { Snackbar } from "@mui/material";
+
+import { Snackbar } from "@mui/material";
 
 // TODO remove, this demo shouldn't need to reset the theme.
 
@@ -31,14 +27,16 @@ export default function AuthenticationPage() {
 
   const [open, setOpen] = useState(false);
 
-  //   const { handleRegister, handleLogin } = useContext();
+  const { handleRegister, handleLogin } = useContext(AuthContext);
 
   let handleAuth = async () => {
     try {
       if (formState === 0) {
+        //login
         let result = await handleLogin(username, password);
       }
       if (formState === 1) {
+        //Register
         let result = await handleRegister(name, username, password);
         console.log(result);
         setUsername("");
@@ -113,7 +111,8 @@ export default function AuthenticationPage() {
 
             <Box component="form" noValidate sx={{ mt: 3 }}>
               {formState === 1 ? (
-                //Signup -> FullName
+                //REGISTER
+                // FULLNAME
                 <TextField
                   margin="normal"
                   required
@@ -129,6 +128,7 @@ export default function AuthenticationPage() {
                 <></>
               )}
 
+              {/* LOGIN + REGISTER */}
               {/* Username */}
               <TextField
                 margin="normal"
@@ -171,7 +171,7 @@ export default function AuthenticationPage() {
         </Grid>
       </Grid>
 
-      {/* <Snackbar open={open} autoHideDuration={4000} message={message} /> */}
+      <Snackbar open={open} autoHideDuration={4000} message={message} />
     </ThemeProvider>
   );
 }
